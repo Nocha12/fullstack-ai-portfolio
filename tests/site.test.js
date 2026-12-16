@@ -2,110 +2,104 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
+const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..");
+const file = name => fs.readFileSync(path.join(root, name));
+const read = name => file(name).toString("utf8");
+const html = read("index.html");
+const css = read("styles.css");
+const script = read("script.js");
+const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), match => match[1]);
+const ieee = "https://ieeexplore.ieee.org/document/11799221/";
 
-function read(file) {
-  return fs.readFileSync(path.join(root, file), "utf8");
-}
-
-test("site has GitHub Pages static entrypoint with project case studies", () => {
-  const html = read("index.html");
-
+test("the Korean page keeps each project readable without JavaScript", () => {
+  assert.match(html, /<html lang="ko">/);
   assert.match(html, /<title>양준석 풀스택 AI 포트폴리오/);
-  assert.match(html, /육군 공보 sLM 분석 플랫폼/);
-  assert.match(html, /지니티쳐/);
-  assert.match(html, /AI 서논술 첨삭/);
-  assert.match(html, /CALPASAIDL/);
-  assert.match(html, /styles\.css/);
-  assert.match(html, /script\.js/);
+  const rows = Array.from(html.matchAll(/<details class="case [^"]+" id="([^"]+)">\s*<summary>([\s\S]*?)<\/summary>/g));
+  assert.deepEqual(rows.map(match => match[1]), ["sona", "calpas", "geni", "essay", "news", "secuops"]);
+  const names = ["SONA.AI", "CALPAS AIDL", "지니티처 · 지니클래스", "AI 서논술 첨삭", "육군 공보 sLM 분석 플랫폼", "SecuOps"];
+  rows.forEach(([, id, summary], index) => {
+    assert.ok(summary.replace(/<[^>]*>/g, "").includes(names[index]), id);
+    assert.match(summary, /class="hook">[^<]+/);
+  });
+  assert.doesNotMatch(html, /href="#resume"|Resume Narrative|이력서에 들어갈 핵심 문장|file:\/\/|localhost/);
 });
 
-test("hero includes a professional profile photo", () => {
-  const html = read("index.html");
-  const css = read("styles.css");
-  const profilePath = path.join(root, "assets", "profile-junseok.jpeg");
-
-  assert.ok(fs.existsSync(profilePath));
-  assert.match(html, /class="hero-aside"/);
-  assert.match(html, /src="assets\/profile-junseok\.jpeg"/);
-  assert.match(html, /alt="양준석 프로필 사진"/);
-  assert.match(css, /\.profile-card/);
-  assert.match(css, /\.profile-photo img[\s\S]*object-fit:\s*cover/);
+test("every anchor points to a unique target or a real local asset or HTTPS URL", () => {
+  assert.equal(ids.length, new Set(ids).size);
+  for (const [, url] of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
+    if (url.startsWith("#")) assert.ok(ids.includes(url.slice(1)), url);
+    else if (url.startsWith("https://")) assert.ok(new URL(url).hostname);
+    else assert.ok(file(url.split("?")[0]).length > 0, url);
+  }
+  for (const [, url] of css.matchAll(/url\("([^"]+)"\)/g)) {
+    assert.equal(file(url).subarray(0, 4).toString(), "wOF2");
+  }
+  assert.ok(ids.includes("stack"));
 });
 
-test("site exposes PDF export controls and print-only document title", () => {
-  const html = read("index.html");
-  const css = read("styles.css");
-  const js = read("script.js");
+test("the photo fallback and the two layouts represent exactly 4,000 marks", () => {
+  const matrix = vm.runInNewContext(read("assets/portrait-data.js") + "\nportraitInk");
+  assert.equal(matrix.length, 100);
+  assert.ok(matrix.every(row => /^[.0-9a-z]{78}$/.test(row)));
+  assert.equal(matrix.join("").replaceAll(".", "").length, 4000);
+  assert.match(html, /class="fallback" src="assets\/profile-junseok\.jpeg"[^>]+alt="양준석 프로필 사진"/);
+  assert.match(html, /aria-controls="dots"/);
+  assert.match(html, /100명씩, 총 40묶음/);
+  assert.match(script, /prefers-reduced-motion: reduce/);
+  assert.match(css, /:focus-visible/);
+});
 
+test("project outcomes retain measurement scope and the classroom example", () => {
+  assert.match(html, /운영 환경[\s\S]*4,000명[\s\S]*모의시험[\s\S]*1만 건/);
+  assert.match(html, /합산 분석 처리량[\s\S]*약 29 FPS[\s\S]*약 50 FPS/);
+  assert.match(html, /지니티처[\s\S]*오답노트[\s\S]*<details class="hint"/);
+  assert.match(html, /실증 환경[\s\S]*약 5,275만 건[\s\S]*커넥터 13개/);
+  const daily = Array.from(html.matchAll(/--value: (\d+)/g), match => Number(match[1]));
+  assert.equal(daily.length, 30);
+  assert.equal(Math.max(...daily), 230);
+  assert.ok(Math.abs(daily.reduce((a, b) => a + b, 0) - 5275) <= daily.length / 2);
+});
+
+test("IEEE and DOI links identify the same ACII paper", () => {
+  assert.equal(html.split('href="' + ieee + '"').length - 1, 2);
+  assert.ok(html.includes('href="https://doi.org/10.1109/ACII71584.2026.11799221"'));
+  assert.match(html, /Comparative and Non-Comparative Auxiliary Signals[\s\S]*Junseok Yang, Ja-Hee Kim/);
+});
+
+test("project images can open at their original size and keep their aspect ratio", () => {
+  const matches = Array.from(html.matchAll(/<a[^>]*href="(assets\/[^"]+\.png)"[^>]*>\s*<figure>\s*<img src="\1" width="(\d+)" height="(\d+)"[^>]*alt="[^"]+"/g));
+  assert.equal(matches.length, 4);
+  assert.equal((html.match(/<figcaption>[^<]+<span class="original">원본 보기/g) || []).length, 4);
+  for (const [, name, width, height] of matches) {
+    const png = file(name);
+    assert.equal(png.readUInt32BE(16), Number(width), name);
+    assert.equal(png.readUInt32BE(20), Number(height), name);
+  }
+  assert.match(css, /\.news img\s*\{[^}]*object-fit:\s*contain/);
+  assert.match(css, /@media \(max-width:[\s\S]*\.inside \{ grid-template-columns: 1fr/);
+});
+
+test("print and download keep the complete, shareable A4 edition", () => {
+  assert.match(html, /download="[^"]+\.pdf" href="portfolio\.pdf/);
   assert.match(html, /data-action="print"/);
-  assert.match(html, /PDF/);
-  assert.match(css, /@media print/);
-  assert.match(css, /\.no-print/);
-  assert.match(css, /\.print-only/);
-  assert.match(js, /window\.print\(\)/);
+  assert.match(css, /@page\s*\{\s*size: A4/);
+  assert.match(css, /@media print[\s\S]*print-color-adjust: exact/);
+  assert.match(script, /window\.print\(\)/);
+  assert.match(script, /beforeprint[\s\S]*afterprint/);
+  const pdf = file("portfolio.pdf");
+  assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+  assert.ok(pdf.equals(file("verification/portfolio.pdf")));
+  const data = pdf.toString("latin1");
+  assert.equal((data.match(/\/Type\s*\/Page\b/g) || []).length, 4);
+  assert.ok(data.includes(ieee));
+  assert.doesNotMatch(data, /file:\/\/|\/Users\//);
 });
 
-test("print stylesheet preserves portfolio visuals and colors", () => {
-  const css = read("styles.css");
-  const printCss = css.match(/@media print \{[\s\S]*\n\}/)?.[0] ?? "";
-
-  assert.match(printCss, /print-color-adjust:\s*exact/);
-  assert.match(printCss, /-webkit-print-color-adjust:\s*exact/);
-  assert.match(printCss, /\.project-visual[\s\S]*display:\s*grid/);
-  assert.match(printCss, /\.evidence-strip[\s\S]*display:\s*grid/);
-  assert.match(printCss, /\.architecture-panel[\s\S]*display:\s*block/);
-  assert.doesNotMatch(printCss, /\.project-visual,\s*\.evidence-strip,\s*\.architecture-panel\s*\{[\s\S]*display:\s*none/);
-  assert.doesNotMatch(printCss, /body\s*\{[\s\S]*background:\s*#fff/);
-});
-
-test("portfolio page does not include resume narrative content", () => {
-  const html = read("index.html");
-
-  assert.doesNotMatch(html, /href="#resume"/);
-  assert.doesNotMatch(html, /Resume Narrative/);
-  assert.doesNotMatch(html, /이력서에 들어갈 핵심 문장/);
-});
-
-test("project screenshots preserve source aspect ratios inside media frames", () => {
-  const html = read("index.html");
-  const css = read("styles.css");
-
-  assert.match(html, /class="media-frame product-shot"/);
-  assert.match(html, /class="media-frame ui-shot"/);
-  assert.match(html, /class="media-frame chart-shot"/);
-  assert.match(html, /class="media-frame architecture-shot"/);
-  assert.match(css, /\.media-frame/);
-  assert.match(css, /aspect-ratio/);
-  assert.match(css, /object-fit:\s*contain/);
-});
-
-test("featured project content can shrink on narrow mobile screens", () => {
-  const css = read("styles.css");
-
-  assert.match(css, /\.project-content[\s\S]*min-width:\s*0/);
-  assert.match(css, /\.project-visual[\s\S]*min-width:\s*0/);
-  assert.match(css, /\.project-card\.featured > \*[\s\S]*max-width:\s*100%/);
-  assert.match(css, /\.project-kicker[\s\S]*flex-wrap:\s*wrap/);
-  assert.match(css, /\.project-kicker span:last-child[\s\S]*overflow-wrap:\s*anywhere/);
-});
-
-test("visual palette uses a brighter air-intelligence color system", () => {
-  const css = read("styles.css").toLowerCase();
-
-  assert.match(css, /--sky:\s*#0b82d8/);
-  assert.match(css, /--cyan:\s*#00bfff/);
-  assert.match(css, /--signal:\s*#ff6f20/);
-  assert.doesNotMatch(css, /#334832/);
-  assert.doesNotMatch(css, /#718155/);
-  assert.doesNotMatch(css, /#ad5940/);
-});
-
-test("site documents GitHub Pages deployment without build tooling", () => {
+test("local viewing, publishing and PDF generation are documented", () => {
   const readme = read("README.md");
-
-  assert.match(readme, /GitHub Pages/);
-  assert.match(readme, /index\.html/);
-  assert.match(readme, /PDF/);
+  for (const term of ["GitHub Pages", "index.html", "portfolio.pdf", "tools/export_pdf.py"]) {
+    assert.ok(readme.includes(term), term);
+  }
 });
