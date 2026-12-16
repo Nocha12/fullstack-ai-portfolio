@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T03:27:41Z",
+  "title": "Design System: 양준석 풀스택 AI 포트폴리오",
+  "extensions": {
+    "colorMeta": {
+      "ink-blue": {
+        "role": "primary",
+        "displayName": "군청색 잉크",
+        "canonical": "#233fe0",
+        "tonalRamp": [
+          "oklch(15% 0.0580 267.00)",
+          "oklch(26% 0.1136 267.00)",
+          "oklch(38% 0.1885 267.00)",
+          "oklch(49% 0.2416 267.00)",
+          "oklch(61% 0.1933 267.00)",
+          "oklch(72% 0.1305 267.00)",
+          "oklch(84% 0.0725 267.00)",
+          "oklch(95% 0.0205 267.00)"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "짙은 군청색",
+        "canonical": "#1735c6",
+        "tonalRamp": [
+          "oklch(15% 0.0536 265.98)",
+          "oklch(26% 0.1049 265.98)",
+          "oklch(38% 0.1741 265.98)",
+          "oklch(49% 0.2232 265.98)",
+          "oklch(61% 0.1786 265.98)",
+          "oklch(72% 0.1205 265.98)",
+          "oklch(84% 0.0670 265.98)",
+          "oklch(95% 0.0190 265.98)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "종이 흰색",
+        "canonical": "#fbfcfa",
+        "tonalRamp": [
+          "oklch(15% 0.0007 128.49)",
+          "oklch(26% 0.0013 128.49)",
+          "oklch(38% 0.0022 128.49)",
+          "oklch(49% 0.0028 128.49)",
+          "oklch(61% 0.0023 128.49)",
+          "oklch(72% 0.0015 128.49)",
+          "oklch(84% 0.0008 128.49)",
+          "oklch(95% 0.0002 128.49)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "먹색",
+        "canonical": "#141b24",
+        "tonalRamp": [
+          "oklch(15% 0.0049 254.91)",
+          "oklch(26% 0.0097 254.91)",
+          "oklch(38% 0.0161 254.91)",
+          "oklch(49% 0.0206 254.91)",
+          "oklch(61% 0.0165 254.91)",
+          "oklch(72% 0.0111 254.91)",
+          "oklch(84% 0.0062 254.91)",
+          "oklch(95% 0.0018 254.91)"
+        ]
+      },
+      "copy": {
+        "role": "neutral",
+        "displayName": "짙은 청회색",
+        "canonical": "#303b49",
+        "tonalRamp": [
+          "oklch(15% 0.0069 254.63)",
+          "oklch(26% 0.0135 254.63)",
+          "oklch(38% 0.0223 254.63)",
+          "oklch(49% 0.0286 254.63)",
+          "oklch(61% 0.0229 254.63)",
+          "oklch(72% 0.0155 254.63)",
+          "oklch(84% 0.0086 254.63)",
+          "oklch(95% 0.0024 254.63)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "청회색",
+        "canonical": "#505f71",
+        "tonalRamp": [
+          "oklch(15% 0.0083 253.17)",
+          "oklch(26% 0.0162 253.17)",
+          "oklch(38% 0.0269 253.17)",
+          "oklch(49% 0.0345 253.17)",
+          "oklch(61% 0.0276 253.17)",
+          "oklch(72% 0.0187 253.17)",
+          "oklch(84% 0.0104 253.17)",
+          "oklch(95% 0.0029 253.17)"
+        ]
+      },
+      "hair": {
+        "role": "neutral",
+        "displayName": "옅은 회색",
+        "canonical": "#c7cfd8",
+        "tonalRamp": [
+          "oklch(15% 0.0037 251.18)",
+          "oklch(26% 0.0072 251.18)",
+          "oklch(38% 0.0119 251.18)",
+          "oklch(49% 0.0153 251.18)",
+          "oklch(61% 0.0122 251.18)",
+          "oklch(72% 0.0082 251.18)",
+          "oklch(84% 0.0046 251.18)",
+          "oklch(95% 0.0013 251.18)"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "엷은 하늘색",
+        "canonical": "#edf1fc",
+        "tonalRamp": [
+          "oklch(15% 0.0037 269.98)",
+          "oklch(26% 0.0072 269.98)",
+          "oklch(38% 0.0120 269.98)",
+          "oklch(49% 0.0154 269.98)",
+          "oklch(61% 0.0123 269.98)",
+          "oklch(72% 0.0083 269.98)",
+          "oklch(84% 0.0046 269.98)",
+          "oklch(95% 0.0013 269.98)"
+        ]
+      },
+      "plate-rule": {
+        "role": "neutral",
+        "displayName": "흐린 청회색",
+        "canonical": "#adb9d3",
+        "tonalRamp": [
+          "oklch(15% 0.0094 265.78)",
+          "oklch(26% 0.0185 265.78)",
+          "oklch(38% 0.0307 265.78)",
+          "oklch(49% 0.0394 265.78)",
+          "oklch(61% 0.0315 265.78)",
+          "oklch(72% 0.0213 265.78)",
+          "oklch(84% 0.0118 265.78)",
+          "oklch(95% 0.0033 265.78)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "한글 이름",
+        "purpose": "표지에서 가장 크게 쓴 이름이다."
+      },
+      "display-latin": {
+        "displayName": "영문 이름",
+        "purpose": "한글 이름 아래에 군청색으로 적는다."
+      },
+      "headline": {
+        "displayName": "큰 제목",
+        "purpose": "한글 프로젝트명과 섹션 제목을 맞춘다."
+      },
+      "headline-latin": {
+        "displayName": "영문 프로젝트명",
+        "purpose": "영문 프로젝트명을 한글과 같은 크기로 맞춘다."
+      },
+      "title": {
+        "displayName": "사례 제목",
+        "purpose": "프로젝트를 펼쳤을 때 첫 문장을 강조한다."
+      },
+      "figure-title": {
+        "displayName": "그림 제목",
+        "purpose": "도표가 보여 주는 대상을 밝힌다."
+      },
+      "body": {
+        "displayName": "본문",
+        "purpose": "기술 판단과 구현 과정을 설명한다."
+      },
+      "caption": {
+        "displayName": "그림 설명",
+        "purpose": "측정 조건과 자료의 성격을 밝힌다."
+      },
+      "label": {
+        "displayName": "행 동작",
+        "purpose": "행을 펼칠 때 읽을 수 있는 내용을 알려 준다."
+      },
+      "nav": {
+        "displayName": "탐색",
+        "purpose": "상단에서 섹션을 찾고 PDF를 내려받는다."
+      },
+      "dot-switch": {
+        "displayName": "초상 전환",
+        "purpose": "점의 배치를 바꾸는 동작을 안내한다."
+      },
+      "text-action": {
+        "displayName": "시연 버튼",
+        "purpose": "남은 작업을 재개하거나 중단 시점으로 돌아간다."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "link-arrow",
+        "value": "transform .18s ease",
+        "purpose": "이동하는 방향으로 화살표를 살짝 옮긴다."
+      },
+      {
+        "name": "expand",
+        "value": "transform .22s ease",
+        "purpose": "프로젝트와 힌트의 펼치기 기호를 회전시킨다."
+      },
+      {
+        "name": "recovery",
+        "value": "opacity .32s",
+        "purpose": "남은 점이 채워지는 과정을 보인다."
+      },
+      {
+        "name": "portrait",
+        "value": "880ms",
+        "purpose": "초상과 격자를 오간다. 전환 도중 반대로 움직이면 남은 거리에 비례해 시간을 줄인다(최소 160ms)."
+      },
+      {
+        "name": "reduced",
+        "value": "none",
+        "purpose": "동작 줄이기 설정에서는 전환을 생략하고 최종 상태를 그린다."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "1100px"
+      },
+      {
+        "name": "stacked",
+        "value": "920px"
+      },
+      {
+        "name": "mobile",
+        "value": "690px"
+      },
+      {
+        "name": "narrow",
+        "value": "365px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "상단 탐색",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "프로젝트, 연구, 소개와 PDF를 한 줄에 놓는다.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"바로가기\"><a href=\"#projects\">프로젝트</a><a href=\"#research\">연구</a><a href=\"#about\">소개</a><a href=\"portfolio.pdf\" download aria-label=\"포트폴리오 PDF 내려받기\">PDF<span> 내려받기</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linejoin=\"round\"><path d=\"M12 2v13M6 9l6 6 6-6M3 16v5h18v-5\"/></svg></a></nav>",
+      "css": ".ds-nav{font-family:\"Yang Sans\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif;letter-spacing:-.022rem;word-break:keep-all;display:flex;gap:clamp(24px,2.55vw,48px);font-size:clamp(17px,1.26vw,20px);font-weight:650;line-height:1.56;color:var(--ink,#141b24);flex-wrap:wrap}.ds-nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;text-underline-offset:.24em}.ds-nav a:hover{color:var(--action,#1735c6);text-decoration:underline}.ds-nav span{white-space:pre}.ds-nav svg{margin-left:.38em}.ds-nav a:focus-visible{outline:3px solid var(--ink-blue,#233fe0);outline-offset:5px}@media(max-width:690px){.ds-nav{font-size:15px;gap:clamp(15px,4vw,26px)}.ds-nav span{display:none}.ds-nav svg{margin-left:.19em}}@media(max-width:365px){.ds-nav{font-size:14px;gap:11px}}"
+    },
+    {
+      "name": "초상 전환",
+      "kind": "button",
+      "refersTo": "button-portrait",
+      "description": "초상 오른쪽 위에서 점을 펼치는 버튼이다.",
+      "html": "<button type=\"button\" class=\"ds-switch\"><svg aria-hidden=\"true\" viewBox=\"0 0 20 20\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linejoin=\"round\"><path d=\"M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6\"/></svg>점 4,000개 펼치기</button>",
+      "css": ".ds-switch{font-family:\"Yang Sans\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif;letter-spacing:-.022rem;word-break:keep-all;background:none;border:0;padding:0;cursor:pointer;text-align:left;display:inline-flex;align-items:center;line-height:1.56;min-height:42px;gap:.4em;padding:7px 0;font-weight:600;font-size:clamp(13px,1vw,16px);white-space:nowrap;color:var(--action,#1735c6)}.ds-switch:hover{text-decoration:underline;text-underline-offset:4px}.ds-switch:focus-visible{outline:3px solid var(--ink-blue,#233fe0);outline-offset:5px}"
+    },
+    {
+      "name": "프로젝트 이동",
+      "kind": "custom",
+      "refersTo": "link",
+      "description": "프로젝트 목록으로 이동하는 방향을 화살표로 보인다.",
+      "html": "<a href=\"#projects\" class=\"ds-link\">프로젝트 보기<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linejoin=\"round\"><path d=\"M12 2v19M4 13l8 8 8-8\"/></svg></a>",
+      "css": ".ds-link{font-family:\"Yang Sans\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif;letter-spacing:-.022rem;word-break:keep-all;display:inline-flex;align-items:center;gap:.38em;font-size:clamp(18px,1.52vw,25px);font-weight:650;line-height:1.5;text-decoration:none;color:var(--action,#1735c6);border-bottom:1px solid currentColor}.ds-link svg{transition:transform .18s ease}.ds-link:hover{color:var(--ink,#141b24)}.ds-link:hover svg{transform:translateY(3px)}.ds-link:focus-visible{outline:3px solid var(--ink-blue,#233fe0);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-link svg{transition:none}}@media(max-width:690px){.ds-link{font-size:16px}}"
+    },
+    {
+      "name": "작업 재개",
+      "kind": "button",
+      "refersTo": "button-retry",
+      "description": "복구 예시에서 남은 작업을 시작하는 버튼이다.",
+      "html": "<button class=\"ds-retry\" type=\"button\">남은 작업 재개</button>",
+      "css": ".ds-retry{font-family:\"Yang Sans\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif;letter-spacing:-.022rem;word-break:keep-all;background:none;border:0;padding:0;cursor:pointer;text-align:left;display:inline-flex;align-items:center;line-height:1.56;border-bottom:1px solid currentColor;font-size:1rem;line-height:1.5;font-weight:650;color:var(--action,#1735c6)}.ds-retry:hover{color:var(--ink,#141b24)}.ds-retry:focus-visible{outline:3px solid var(--ink-blue,#233fe0);outline-offset:5px}"
+    },
+    {
+      "name": "전체 인쇄",
+      "kind": "button",
+      "refersTo": "button-print",
+      "description": "페이지 아래에서 인쇄를 시작하는 버튼이다.",
+      "html": "<button class=\"ds-print\" type=\"button\">전체 인쇄</button>",
+      "css": ".ds-print{font-family:\"Yang Sans\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif;letter-spacing:-.022rem;word-break:keep-all;background:none;border:0;padding:0;cursor:pointer;text-align:left;display:inline-flex;align-items:center;line-height:1.56;color:var(--ink,#141b24);font-size:16px;font-weight:650;min-height:44px}.ds-print:hover{color:var(--action,#1735c6);text-decoration:underline}.ds-print:focus-visible{outline:3px solid var(--ink-blue,#233fe0);outline-offset:5px}@media(max-width:690px){.ds-print{font-size:14px}}"
+    },
+    {
+      "name": "프로젝트 행",
+      "kind": "custom",
+      "refersTo": "case",
+      "description": "제목과 요약을 한 번에 선택해 구현 과정을 펼친다.",
+      "html": "<details class=\"ds-case\"><summary><span class=\"ds-name\" lang=\"en\">SONA.AI</span><span class=\"ds-hook\">AI 페르소나 4,000명이 의견을 만드는 과정</span><span class=\"ds-action\"><span class=\"ds-more\">구현 과정 보기</span><span class=\"ds-less\">접기</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linejoin=\"round\"><path d=\"M2 12h20M12 2v20\"/></svg></span></summary><p>운영 환경에서 한 번에 4,000명의 응답을 생성했습니다. 도중에 DB가 끊겨도 저장된 응답은 보존하고 누락된 작업만 재개하도록 설계했습니다.</p></details>",
+      "css": ".ds-case{font-family:\"Yang Sans\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif;letter-spacing:-.022rem;word-break:keep-all;color:var(--ink,#141b24);border-bottom:1px solid var(--hair,#c7cfd8);line-height:1.56;container-type:inline-size}.ds-case summary{list-style:none;cursor:pointer}.ds-case summary::-webkit-details-marker{display:none}.ds-case svg path{transform-origin:center;transition:transform .22s ease}.ds-case[open] svg path{transform:rotate(45deg)}.ds-case[open] .ds-more{display:none}.ds-case summary:focus-visible{outline:3px solid var(--ink-blue,#233fe0);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-case svg path{transition:none}}.ds-case summary{display:grid;grid-template-columns:36% 1fr max-content;align-items:center;padding-block:clamp(22px,2.16vw,38px)}.ds-case .ds-name{font:755 clamp(26px,2.32vw,40px)/1.22 var(--latin,\"Schibsted Grotesk\",\"Yang Sans\",sans-serif);letter-spacing:-.035em;padding-right:16px}.ds-case .ds-hook{font-size:clamp(17px,1.36vw,23px);font-weight:555;line-height:1.46;padding-right:1.4em}.ds-case .ds-action{display:flex;align-items:center;gap:.52em;color:var(--action,#1735c6);font-weight:600;font-size:clamp(16px,1.3vw,21px)}.ds-case:not([open]) .ds-less{display:none}.ds-case[open] .ds-name{color:var(--ink-blue,#233fe0)}.ds-case summary:hover{color:var(--action,#1735c6)}.ds-case[open] summary:hover .ds-name,.ds-case summary:hover .ds-action{color:var(--ink,#141b24)}.ds-case p{color:var(--copy,#303b49);margin:0 0 38px;font-size:clamp(17px,1.23vw,21px);line-height:1.76;max-width:66ch}@container(max-width:920px){.ds-case .ds-action span{display:none}.ds-case svg{width:24px;height:24px}.ds-case .ds-name{font-size:24px}.ds-case .ds-hook{font-size:16px}}@container(max-width:690px){.ds-case summary{grid-template-columns:1fr 32px;gap:6px 8px;padding-block:23px}.ds-case .ds-name{font-size:clamp(21px,5.4vw,26px);padding:0}.ds-case .ds-hook{font-weight:500;line-height:1.45;color:var(--copy,#303b49);padding:0}.ds-case .ds-action{grid-area:1/2/3/3;justify-content:end}.ds-case p{font-size:16.5px;line-height:1.68}}"
+    },
+    {
+      "name": "풀이 힌트",
+      "kind": "custom",
+      "refersTo": "hint",
+      "description": "예시에서 풀이의 다음 단계를 열어 본다.",
+      "html": "<details class=\"ds-hint\"><summary>힌트<span class=\"ds-more\"> 보기</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linejoin=\"round\"><path d=\"M2 12h20M12 2v20\"/></svg></summary><p>괄호 앞의 2를 <i>x</i>에 곱했네요. 괄호 안의 3에도 2를 곱하면 왼쪽 식은 어떻게 바뀔까요?</p></details>",
+      "css": ".ds-hint{font-family:\"Yang Sans\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif;letter-spacing:-.022rem;word-break:keep-all;font-size:clamp(17px,1.23vw,21px);font-weight:500;line-height:1.76;color:var(--copy,#303b49);border-top:1px solid #adb9d3}.ds-hint summary{list-style:none;cursor:pointer}.ds-hint summary::-webkit-details-marker{display:none}.ds-hint svg path{transform-origin:center;transition:transform .22s ease}.ds-hint[open] svg path{transform:rotate(45deg)}.ds-hint[open] .ds-more{display:none}.ds-hint summary:focus-visible{outline:3px solid var(--ink-blue,#233fe0);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-hint svg path{transition:none}}.ds-hint summary,.ds-hint summary:hover{color:var(--action,#1735c6);font-weight:650;padding-block:12px}.ds-hint svg{margin-left:.34em;vertical-align:-.125em}.ds-hint p{margin:0}@media(max-width:690px){.ds-hint{font-size:16.5px;line-height:1.68}}"
+    },
+    {
+      "name": "처리량 비교 도표",
+      "kind": "custom",
+      "refersTo": "plate",
+      "description": "같은 눈금에 분리 전후의 초당 프레임 수를 표시한다.",
+      "html": "<figure class=\"ds-frames\"><h4>1초 동안 분석을 마친 프레임</h4><div><span>분리 전</span><strong>약 29 FPS</strong></div><svg viewBox=\"0 0 500 32\" role=\"img\" aria-label=\"프레임 29개\"><path d=\"M3 16H500\" stroke=\"var(--hair,#c7cfd8)\" stroke-width=\"32\" stroke-dasharray=\"6 4\"/><path d=\"M3 16h287\" stroke=\"currentColor\" stroke-width=\"32\" stroke-dasharray=\"6 4\"/></svg><div><span>분리 후</span><strong>약 50 FPS</strong></div><svg viewBox=\"0 0 500 32\" role=\"img\" aria-label=\"프레임 50개\"><path d=\"M3 16H500\" stroke=\"var(--hair,#c7cfd8)\" stroke-width=\"32\" stroke-dasharray=\"6 4\"/><path d=\"M3 16h497\" stroke=\"currentColor\" stroke-width=\"32\" stroke-dasharray=\"6 4\"/></svg><figcaption>카메라 합산 분석 완료 기준 · 미리보기 표시 속도는 별도로 측정합니다.</figcaption></figure>",
+      "css": ".ds-frames{font-family:\"Yang Sans\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif;letter-spacing:-.022rem;word-break:keep-all;margin:0;padding:clamp(28px,3.3vw,56px);font-size:16px;font-weight:500;line-height:1.56;background:var(--wash,#edf1fc);color:var(--ink,#141b24)}.ds-frames h4{margin:0 0 1.25em;font-size:clamp(19px,1.55vw,25px);line-height:1.36;font-weight:700}.ds-frames div{display:flex;justify-content:space-between;align-items:baseline;font-size:17px}.ds-frames strong{font:650 1.28em var(--latin,\"Schibsted Grotesk\",\"Yang Sans\",sans-serif)}.ds-frames svg{display:block;width:100%;color:var(--ink-blue,#233fe0);margin:11px 0 1.5em}.ds-frames svg:first-of-type{color:var(--soft,#505f71)}.ds-frames figcaption{margin-top:1.25em;font-size:clamp(14px,1vw,17px);line-height:1.48;color:var(--soft,#505f71)}@media(max-width:920px){.ds-frames{padding:38px}}@media(max-width:690px){.ds-frames{padding:23px 20px}.ds-frames h4{font-size:18px}.ds-frames figcaption{font-size:13.5px}}@media(max-width:365px){.ds-frames{padding-inline:14px}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "4,000개의 점으로 그린 초상",
+    "overview": "한 걸음 떨어져 보면 얼굴이 보이고, 펼쳐 보면 한 점이 AI 페르소나 한 명을 가리킨다. 한 번의 시뮬레이션에 참여한 4,000명을 이렇게 두 방식으로 읽을 수 있다. 프로젝트 속 도표에서도 같은 군청색으로 수량을 표시한다.\n\n굵은 한글 제목과 가로선이 지면에 순서를 만든다. 채용 담당자는 프로젝트명 옆에서 어떤 문제를 다뤘는지 훑어볼 수 있다. 개발 리드가 한 행을 펼치면 구현 과정과 그 결과를 보여 주는 자료가 나란히 나타난다.",
+    "keyCharacteristics": [
+      "크기가 다른 군청색 점으로 얼굴의 명암을 표현한다.",
+      "한글 이름 아래에 한층 가벼운 영문 이름을 놓는다.",
+      "프로젝트를 구분하는 선을 큰 단락을 여는 선보다 가늘게 긋는다.",
+      "그래프 가까이에 측정 단위와 조건을 적는다."
+    ],
+    "rules": [
+      {
+        "name": "The 점과 범례 Rule",
+        "body": "점의 상태가 달라지면 채운 원과 빈 원을 함께 쓰고 각각의 뜻을 글로 적는다.",
+        "section": "colors"
+      },
+      {
+        "name": "The 수치와 단위 Rule",
+        "body": "비교할 값은 같은 자리에 정렬하고 단위는 숫자 옆이나 그림 설명에 쓴다. 차이를 나타내는 수에는 부호를 붙인다.",
+        "section": "typography"
+      },
+      {
+        "name": "The 펼친 행 Rule",
+        "body": "상세 내용은 선택한 행 바로 아래에서 다음 행을 밀어낸다. 펼친 뒤에도 제목과 요약의 기준선은 유지한다.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do 그림 가까이에 측정 조건을 적고 설명용 예시에는 그 사실을 밝힌다.",
+      "Do 초상과 격자를 오갈 때 점의 개수와 한 점이 뜻하는 단위를 유지한다.",
+      "Do 행을 펼치거나 접어도 프로젝트명과 요약을 함께 읽을 수 있게 한다."
+    ],
+    "donts": [
+      "Don't 수치의 부호나 작업 상태를 색만으로 구분하지 않는다.",
+      "Don't 원본 화면을 도표의 색에 맞춰 다시 칠하거나 일부를 잘라내지 않는다.",
+      "Don't 인쇄할 때 접힌 행 안에 설명을 숨기거나 화면용 조작 버튼을 남기지 않는다."
+    ]
+  }
+}
