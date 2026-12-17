@@ -8,11 +8,11 @@
 
 빌드 없이 `index.html`을 직접 열거나 `npm run serve`로 [로컬 서버](http://localhost:4173/)를 실행합니다. 웹 글꼴과 그림은 모두 `assets/`에 있습니다. 스크립트를 끈 브라우저에서도 프로필 사진과 프로젝트를 볼 수 있습니다.
 
-`#sona`, `#calpas`, `#geni`, `#essay`, `#news`, `#secuops`로 개별 프로젝트를 공유할 수 있습니다. 논문은 [연구 섹션](https://nocha12.github.io/fullstack-ai-portfolio/#research)에 있습니다.
+`#ikms`, `#ezon`, `#secuops`, `#calpas`, `#geni`, `#essay`, `#news`, `#sona`로 개별 프로젝트를 공유할 수 있습니다. 논문은 [연구 섹션](https://nocha12.github.io/fullstack-ai-portfolio/#research)에 있습니다.
 
 ## PDF 갱신
 
-상단의 PDF 버튼은 미리 만든 4쪽 문서를 내려받습니다. 하단의 전체 인쇄는 열려 있는 항목을 기억하고 인쇄할 동안만 모든 프로젝트와 수업 힌트를 펼칩니다.
+상단의 PDF 버튼은 미리 만든 5쪽 문서를 내려받습니다. 하단의 전체 인쇄는 열려 있는 항목을 기억하고 인쇄할 동안만 모든 프로젝트를 펼칩니다.
 
 배포용 파일을 다시 만들려면 Google Chrome과 uv를 설치한 환경에서 다음을 실행합니다.
 
@@ -21,7 +21,7 @@ uv run tools/export_pdf.py
 npm test
 ```
 
-생성 도구는 한글과 라틴 글꼴을 문서에 포함하고, 목차와 외부 링크를 검사한 뒤 `portfolio.pdf`와 `verification/portfolio.pdf`를 함께 갱신합니다. 본문을 수정할 때 글꼴에 필요한 한글이 들어 있는지, 4쪽의 페이지 구분과 그림이 유지되는지 확인합니다.
+생성 도구는 한글과 라틴 글꼴을 문서에 포함하고, 목차와 외부 링크를 검사한 뒤 `portfolio.pdf`와 `verification/portfolio.pdf`를 함께 갱신합니다. 본문을 수정할 때 글꼴에 필요한 한글이 들어 있는지, 5쪽의 페이지 구분과 그림이 유지되는지 확인합니다.
 
 ## GitHub Pages 배포
 

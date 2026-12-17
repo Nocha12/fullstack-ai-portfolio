@@ -15,14 +15,16 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 FONTS = ROOT / "assets/fonts"
 BOOKMARKS = [
-    ("SONA.AI", 1),
-    ("CALPAS AIDL", 2),
-    ("지니티처 · 지니클래스", 2),
-    ("AI 서논술 첨삭", 2),
-    ("육군 공보 sLM 분석 플랫폼", 3),
-    ("SecuOps", 4),
-    ("연구", 4),
-    ("소개", 4),
+    ("ikmsRAG", 1),
+    ("이지온(EZON)", 2),
+    ("SecuOps", 2),
+    ("CALPAS AIDL", 3),
+    ("지니티처 · 지니클래스", 3),
+    ("AI Essay Assist", 3),
+    ("육군 공보 sLM 분석 플랫폼", 4),
+    ("SONA.AI", 5),
+    ("연구", 5),
+    ("소개", 5),
 ]
 
 
@@ -67,8 +69,8 @@ def render(temp):
             await Promise.all(images.map(image => image.decode()));
             await document.fonts.ready;
         }""")
-        if page.locator("details[open]").count() != 7 or not page.locator("#dots").is_visible():
-            raise ValueError("The portrait, six projects and hint must all be visible")
+        if page.locator("details[open]").count() != 8 or not page.locator("#dots").is_visible():
+            raise ValueError("The portrait and all eight projects must be visible")
         output = page.pdf(print_background=True, prefer_css_page_size=True, tagged=True)
         browser.close()
         return output
@@ -76,8 +78,8 @@ def render(temp):
 
 def publish(data):
     with pymupdf.open(stream=data, filetype="pdf") as doc:
-        if len(doc) != 4 or len(doc[2].get_images()) < 4:
-            raise ValueError("Expected four A4 pages with all four illustrations on page three")
+        if len(doc) != 5 or len(doc[3].get_images()) < 4:
+            raise ValueError(f"Expected five A4 pages (got {len(doc)}) with all four illustrations on page four")
         toc = [[1, "양준석 · 풀스택 AI 엔지니어", 1, 0]]
         for title, number in BOOKMARKS:
             hits = doc[number - 1].search_for(title)
@@ -89,14 +91,14 @@ def publish(data):
             **doc.metadata,
             "creator": "HTML · Chromium",
             "author": "양준석 · Junseok Yang",
-            "subject": "AI 서비스 개발 프로젝트 6건과 IEEE ACII 2026 연구",
+            "subject": "AI 서비스 개발 프로젝트 8건과 IEEE ACII 2026 연구",
         })
         links = [link["uri"] for page in doc for link in page.get_links() if "uri" in link]
-        if any(not url.startswith("https://") for url in links):
+        if any(not url.startswith(("https://", "mailto:")) for url in links):
             raise ValueError("Never publish local file links")
         if "https://ieeexplore.ieee.org/document/11799221/" not in links:
             raise ValueError("Missing IEEE article link")
-        if not {1, 2, 3}.issubset(link.get("page") for link in doc[0].get_links()):
+        if not {1, 2, 3, 4}.issubset(link.get("page") for link in doc[0].get_links()):
             raise ValueError("Check the table of contents on page one")
         result = doc.tobytes(garbage=3, deflate=True)
     for destination in ("portfolio.pdf", "verification/portfolio.pdf"):

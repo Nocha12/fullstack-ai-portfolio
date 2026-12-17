@@ -90,12 +90,10 @@ function mountPortrait(rows) {
 
 const portrait = typeof portraitInk !== 'undefined' && mountPortrait(portraitInk);
 const cases = Array.from(document.querySelectorAll('details.case'));
-const hint = document.querySelector('.hint');
 const recovery = document.querySelector('.recovery');
 const retry = recovery.querySelector('button');
 const printButton = document.querySelector('[data-action="print"]');
 const initialMessage = recovery.querySelector('output').textContent;
-hint.open = false;
 retry.hidden = printButton.hidden = false;
 retry.addEventListener('click', () => {
   const done = recovery.classList.toggle('done');
@@ -124,12 +122,12 @@ let screenState;
 window.addEventListener('beforeprint', () => {
   if (screenState) return;
   screenState = {
-    opened: [...cases, hint].filter(item => item.open),
+    opened: cases.filter(item => item.open),
     expanded: portrait && portrait.isExpanded(),
     done: recovery.classList.contains('done'),
     localPaths: exhibits.map(link => link.getAttribute('href'))
   };
-  for (const item of [...cases, hint]) item.open = true;
+  for (const item of cases) item.open = true;
   exhibits.forEach((link, index) => {
     link.href = new URL(screenState.localPaths[index], liveSite).href;
   });
@@ -138,7 +136,7 @@ window.addEventListener('beforeprint', () => {
 });
 window.addEventListener('afterprint', () => {
   if (!screenState) return;
-  for (const item of [...cases, hint]) item.open = screenState.opened.includes(item);
+  for (const item of cases) item.open = screenState.opened.includes(item);
   if (portrait) portrait.show(screenState.expanded, true);
   if (screenState.done) retry.click();
   exhibits.forEach((link, index) => link.setAttribute('href', screenState.localPaths[index]));

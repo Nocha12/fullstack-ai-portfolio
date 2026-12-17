@@ -17,20 +17,22 @@ test("the Korean page keeps each project readable without JavaScript", () => {
   assert.match(html, /<html lang="ko">/);
   assert.match(html, /<title>양준석 풀스택 AI 포트폴리오/);
   const rows = Array.from(html.matchAll(/<details class="case [^"]+" id="([^"]+)">\s*<summary>([\s\S]*?)<\/summary>/g));
-  assert.deepEqual(rows.map(match => match[1]), ["sona", "calpas", "geni", "essay", "news", "secuops"]);
-  const names = ["SONA.AI", "CALPAS AIDL", "지니티처 · 지니클래스", "AI 서논술 첨삭", "육군 공보 sLM 분석 플랫폼", "SecuOps"];
+  assert.deepEqual(rows.map(match => match[1]), ["ikms", "ezon", "secuops", "calpas", "geni", "essay", "news", "sona"]);
+  const names = ["ikmsRAG", "이지온(EZON)", "SecuOps", "CALPAS AIDL", "지니티처 · 지니클래스", "AI Essay Assist", "육군 공보 sLM 분석 플랫폼", "SONA.AI"];
   rows.forEach(([, id, summary], index) => {
     assert.ok(summary.replace(/<[^>]*>/g, "").includes(names[index]), id);
     assert.match(summary, /class="hook">[^<]+/);
   });
   assert.doesNotMatch(html, /href="#resume"|Resume Narrative|이력서에 들어갈 핵심 문장|file:\/\/|localhost/);
+  assert.doesNotMatch(html, /힌트|오답노트|손풀이|이은승|OpenClaw|오픈클로|숏츠|유튜브/i);
 });
 
-test("every anchor points to a unique target or a real local asset or HTTPS URL", () => {
+test("every anchor points to a unique target or a real local asset or HTTPS/mailto URL", () => {
   assert.equal(ids.length, new Set(ids).size);
   for (const [, url] of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
     if (url.startsWith("#")) assert.ok(ids.includes(url.slice(1)), url);
     else if (url.startsWith("https://")) assert.ok(new URL(url).hostname);
+    else if (url.startsWith("mailto:")) assert.ok(url.includes("@"), url);
     else assert.ok(file(url.split("?")[0]).length > 0, url);
   }
   for (const [, url] of css.matchAll(/url\("([^"]+)"\)/g)) {
@@ -51,11 +53,13 @@ test("the photo fallback and the two layouts represent exactly 4,000 marks", () 
   assert.match(css, /:focus-visible/);
 });
 
-test("project outcomes retain measurement scope and the classroom example", () => {
-  assert.match(html, /운영 환경[\s\S]*4,000명[\s\S]*모의시험[\s\S]*1만 건/);
+test("project outcomes stay consistent with the submitted resume", () => {
+  assert.match(html, /ikmsRAG[\s\S]*MCP[\s\S]*본인 승인/);
+  assert.match(html, /이지온\(EZON\)[\s\S]*강사 15명[\s\S]*16\.8원[\s\S]*9\.6원/);
+  assert.match(html, /운영 환경[\s\S]*4,000명/);
   assert.match(html, /합산 분석 처리량[\s\S]*약 29 FPS[\s\S]*약 50 FPS/);
-  assert.match(html, /지니티처[\s\S]*오답노트[\s\S]*<details class="hint"/);
-  assert.match(html, /실증 환경[\s\S]*약 5,275만 건[\s\S]*커넥터 13개/);
+  assert.match(html, /지니티처[\s\S]*3만 8천 문항[\s\S]*오류 4건/);
+  assert.match(html, /실증 환경[\s\S]*커넥터 13개[\s\S]*약 5,275만 건/);
   const daily = Array.from(html.matchAll(/--value: (\d+)/g), match => Number(match[1]));
   assert.equal(daily.length, 30);
   assert.equal(Math.max(...daily), 230);
@@ -92,7 +96,7 @@ test("print and download keep the complete, shareable A4 edition", () => {
   assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
   assert.ok(pdf.equals(file("verification/portfolio.pdf")));
   const data = pdf.toString("latin1");
-  assert.equal((data.match(/\/Type\s*\/Page\b/g) || []).length, 4);
+  assert.equal((data.match(/\/Type\s*\/Page\b/g) || []).length, 5);
   assert.ok(data.includes(ieee));
   assert.doesNotMatch(data, /file:\/\/|\/Users\//);
 });
